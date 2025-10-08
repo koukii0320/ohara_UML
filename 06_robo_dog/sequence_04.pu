@@ -1,0 +1,36 @@
+@startuml Sample Sequence Diagram
+hide footbox
+skinparam boundaryBackgroundColor #D5E8D4
+skinparam controlBackgroundColor  #F8CECC
+skinparam entityBackgroundColor   #DAE8FC
+
+' アクター（ユーザー）
+actor User as A
+
+' 境界オブジェクト（画面やUI）
+boundary "BoundaryObject" as B
+
+' 制御オブジェクト（処理やロジック）
+control "ControlObject" as C
+
+' エンティティ（データやモデル）
+entity "EntityObject" as E
+
+' ---- 基本フロー ----
+A -> B: ユーザー操作()
+activate B
+
+B -> C: 処理要求()
+activate C
+
+C -> E: データ取得/更新()
+activate E
+E --> C: データ応答
+deactivate E
+
+C -> B: 処理結果表示()
+deactivate C
+B --> A: 結果を表示
+deactivate B
+
+@enduml
